@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Categories{% endblock %}
+
+{% block content %}
+    <h2>Manage Categories</h2>
+    <p>Categories are used to group your posts together.</p>
+
+    <form method="POST" action="{{ url_for('manage_categories') }}" class="form-box inline-form">
+        <label for="name">New category name</label>
+        <input type="text" id="name" name="name" required>
+        <button type="submit" class="btn btn-add">Add</button>
+    </form>
+
+    {% if categories|length == 0 %}
+        <p>You don't have any categories yet.</p>
+    {% else %}
+        <table class="dashboard-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>View Posts</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cat in categories %}
+                    <tr>
+                        <td>{{ cat['name'] }}</td>
+                        <td>
+                            <a href="{{ url_for('view_category', category_id=cat['id']) }}">
+                                See posts
+                            </a>
+                        </td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('delete_category', category_id=cat['id']) }}"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Delete this category? Posts in it will keep existing but lose their category.');">
+                                <button type="submit" class="btn btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <p><a href="{{ url_for('dashboard') }}">&laquo; Back to dashboard</a></p>
+{% endblock %}

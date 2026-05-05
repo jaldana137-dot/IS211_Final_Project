@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Category: {{ category['name'] }}{% endblock %}
+
+{% block content %}
+    <h2>Posts in &quot;{{ category['name'] }}&quot;</h2>
+
+    {% if posts|length == 0 %}
+        <p>No posts in this category yet.</p>
+    {% else %}
+        {% for post in posts %}
+            <article class="post-card">
+                <h3>
+                    <a href="{{ url_for('view_post', post_id=post['id']) }}">
+                        {{ post['title'] }}
+                    </a>
+                </h3>
+                <p class="post-meta">
+                    By {{ post['author_name'] }}
+                    on {{ post['published_date'] }}
+                </p>
+                <div class="post-content">
+                    {{ post['content']|safe }}
+                </div>
+                <p class="permalink-line">
+                    Permalink:
+                    <a href="{{ url_for('view_post', post_id=post['id'], _external=True) }}">
+                        {{ url_for('view_post', post_id=post['id'], _external=True) }}
+                    </a>
+                </p>
+            </article>
+        {% endfor %}
+    {% endif %}
+
+    <p><a href="{{ url_for('index') }}">&laquo; Back to all posts</a></p>
+{% endblock %}

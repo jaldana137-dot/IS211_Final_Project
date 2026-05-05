@@ -1,0 +1,33 @@
+<!-- base.html - this is the layout that all the other pages extend -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Blog{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <h1><a href="{{ url_for('index') }}">My Blog</a></h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            {% if current_user %}
+                <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                <a href="{{ url_for('manage_categories') }}">Categories</a>
+                <span class="user-tag">Hi, {{ current_user['username'] }}</span>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <p>Blog project &mdash; made for class</p>
+    </footer>
+</body>
+</html>

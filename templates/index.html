@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Home - My Blog{% endblock %}
+
+{% block content %}
+    <h2>Latest Posts</h2>
+
+    {% if posts|length == 0 %}
+        <p>There are no posts yet. Check back soon!</p>
+    {% else %}
+        {% for post in posts %}
+            <article class="post-card">
+                <h3>
+                    <!-- title is also a link to the permalink page -->
+                    <a href="{{ url_for('view_post', post_id=post['id']) }}">
+                        {{ post['title'] }}
+                    </a>
+                </h3>
+                <p class="post-meta">
+                    By {{ post['author_name'] }}
+                    on {{ post['published_date'] }}
+                    {% if post['category_name'] %}
+                        in
+                        <a class="cat-link"
+                           href="{{ url_for('view_category', category_id=post['category_id']) }}">
+                            {{ post['category_name'] }}
+                        </a>
+                    {% endif %}
+                </p>
+                <div class="post-content">
+                    <!-- the |safe filter is needed so the HTML in the post
+                         actually renders. Without it the browser shows the
+                         tags as text. -->
+                    {{ post['content']|safe }}
+                </div>
+                <p class="permalink-line">
+                    Permalink:
+                    <a href="{{ url_for('view_post', post_id=post['id'], _external=True) }}">
+                        {{ url_for('view_post', post_id=post['id'], _external=True) }}
+                    </a>
+                </p>
+            </article>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

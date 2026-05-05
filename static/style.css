@@ -1,0 +1,300 @@
+/* style.css - styles for my blog project
+   I'm not great at CSS but I tried to keep it readable. Colors mostly
+   picked from googling "css color palettes". */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f0;
+    color: #222;
+    line-height: 1.5;
+}
+
+/* ----- header ----- */
+.site-header {
+    background-color: #2c3e50;
+    color: #ffffff;
+    padding: 15px 30px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+.site-header h1 a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.site-header nav a {
+    color: #ffffff;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.site-header nav a:hover {
+    text-decoration: underline;
+}
+
+.user-tag {
+    color: #d0d0d0;
+    margin-left: 15px;
+    font-size: 14px;
+}
+
+/* ----- main container ----- */
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* ----- footer ----- */
+.site-footer {
+    text-align: center;
+    color: #777;
+    padding: 20px;
+    font-size: 13px;
+    border-top: 1px solid #ddd;
+    margin-top: 40px;
+}
+
+/* ----- post cards ----- */
+.post-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.post-card h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.post-card h3 a {
+    color: #2c3e50;
+    text-decoration: none;
+}
+
+.post-card h3 a:hover {
+    text-decoration: underline;
+}
+
+.post-meta {
+    color: #666;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.post-content {
+    margin-top: 10px;
+}
+
+.permalink-line {
+    font-size: 12px;
+    color: #888;
+    margin-top: 15px;
+    /* word-break stops long URLs from overflowing the card on small screens.
+       Took me a while to figure that out. */
+    word-break: break-all;
+}
+
+.permalink-line a {
+    color: #2c80b4;
+}
+
+.cat-link {
+    color: #2c80b4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cat-link:hover {
+    text-decoration: underline;
+}
+
+.single-post {
+    border-left: 4px solid #2c80b4;
+}
+
+/* ----- forms ----- */
+.form-box {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px;
+    max-width: 600px;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-box input[type="text"],
+.form-box input[type="password"],
+.form-box select,
+.form-box textarea {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.form-box textarea {
+    font-family: monospace;
+    resize: vertical;
+}
+
+.inline-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    max-width: 100%;
+}
+
+.inline-form input[type="text"] {
+    flex: 1;
+}
+
+.error-msg {
+    color: #b00020;
+    background-color: #fde2e2;
+    border: 1px solid #f5a3a3;
+    padding: 10px;
+    border-radius: 4px;
+    max-width: 600px;
+}
+
+.hint {
+    color: #666;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* ----- buttons ----- */
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #888;
+    background-color: #eee;
+    color: #222;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background-color: #dcdcdc;
+}
+
+.btn-add {
+    background-color: #27ae60;
+    border-color: #1f8b4c;
+    color: #ffffff;
+}
+
+.btn-add:hover {
+    background-color: #1f8b4c;
+}
+
+.btn-edit {
+    background-color: #2c80b4;
+    border-color: #1f5f88;
+    color: #ffffff;
+}
+
+.btn-edit:hover {
+    background-color: #1f5f88;
+}
+
+.btn-delete {
+    background-color: #c0392b;
+    border-color: #962d22;
+    color: #ffffff;
+}
+
+.btn-delete:hover {
+    background-color: #962d22;
+}
+
+.btn-unpub {
+    background-color: #d8a23a;
+    border-color: #a87b25;
+    color: #ffffff;
+}
+
+.btn-pub {
+    background-color: #27ae60;
+    border-color: #1f8b4c;
+    color: #ffffff;
+}
+
+/* ----- dashboard table ----- */
+.dashboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.dashboard-table th,
+.dashboard-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.dashboard-table th {
+    background-color: #ecf0f1;
+}
+
+.dashboard-table tr:last-child td {
+    border-bottom: none;
+}
+
+.action-cell .btn,
+.action-cell form {
+    margin-right: 4px;
+}
+
+/* the action buttons in the dashboard table were squishing onto each other
+   so I used !important here to force the spacing. there is probably a better
+   way but this works */
+.action-cell button {
+    margin-left: 2px !important;
+}
+
+.status-pub {
+    color: #1f8b4c;
+    font-weight: bold;
+}
+
+.status-unpub {
+    color: #a87b25;
+    font-weight: bold;
+}
+
+code {
+    background-color: #eee;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-size: 13px;
+}
